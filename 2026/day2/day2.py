@@ -7,7 +7,7 @@
 
 
 # filePath = "day2_input.txt"
-filePath = "sample_input.txt"
+filePath = "../sample_input.txt"
 
 def parseData(filePath: str) -> list[str]:
   with open(filePath, encoding='utf-8') as file:
