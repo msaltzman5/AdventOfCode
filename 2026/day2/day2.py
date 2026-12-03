@@ -19,15 +19,43 @@ def main(filePath: str) -> None:
   instructions = inputData
 
   waypoints = 'roygbv' * 1000
+  # print(waypoints)
 
   pos = 0
   
-  for i in range(len(instructions)):
-    pos += 1
-    while instructions[i] != waypoints[pos]:
-      pos += 1
+  # Part 1
+  # for i in range(len(instructions)):
+  #   pos += 1
+  #   while instructions[i] != waypoints[pos]:
+  #     pos += 1
       
-  print(pos)
+  # Part 2
+  # Need to do something greedy, so I think we can just take the best move at any point?
+  # r => rvbgyo ==> 654321
+  # o => orvbgy
+  # y => yorvbg
+  # g => gyorvb
+  # b => bgyorv
+  # v => vbgyor
+  idk = {
+    'r': 'rvbgyo',
+    'o': 'orvbgy',
+    'y': 'yorvbg',
+    'g': 'gyorvb',
+    'b': 'bgyorv',
+    'v': 'vbgyor',
+  }
+
+
+  new_instructions = []
+  curr = 'r'
+
+  i = 0
+  while i < len(instructions):
+    print(instructions[i])
+    i += 1
+
+  # print(pos)
 
 if __name__ == "__main__":
   main(filePath)
