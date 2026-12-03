@@ -2,7 +2,7 @@
 # Answer: 3665
 # Not: 1692 (too low)
 
-# Part 2: 
+# Part 2: 6031
 # Answer:
 
 
@@ -18,7 +18,7 @@ def main(filePath: str) -> None:
   # print(inputData)
   instructions = inputData
 
-  waypoints = 'roygbv' * 1000
+  waypoints = 'roygbv' * 10000
   # print(waypoints)
 
   pos = 0
@@ -37,25 +37,38 @@ def main(filePath: str) -> None:
   # g => gyorvb
   # b => bgyorv
   # v => vbgyor
-  idk = {
-    'r': 'rvbgyo',
-    'o': 'orvbgy',
-    'y': 'yorvbg',
-    'g': 'gyorvb',
-    'b': 'bgyorv',
-    'v': 'vbgyor',
-  }
+  # idk = {
+  #   'r': 'rvbgyo',
+  #   'o': 'orvbgy',
+  #   'y': 'yorvbg',
+  #   'g': 'gyorvb',
+  #   'b': 'bgyorv',
+  #   'v': 'vbgyor',
+  # }
 
+  def custom_sort(c):
+    if c == 'r':
+        return (0,c)
+    elif c == 'v':
+        return (1,c)
+    elif c == 'b':
+        return (2,c)
+    elif c == 'g':
+        return (3,c)
+    elif c == 'y':
+        return (4,c)
+    elif c == 'o':
+        return (5,c)
 
-  new_instructions = []
-  curr = 'r'
+  new_instructions = sorted(instructions, key=custom_sort)
+  # print(new_instructions)
 
-  i = 0
-  while i < len(instructions):
-    print(instructions[i])
-    i += 1
+  for i in range(len(new_instructions)):
+    pos += 1
+    while new_instructions[i] != waypoints[pos]:
+      pos += 1
 
-  # print(pos)
+  print(pos)
 
 if __name__ == "__main__":
   main(filePath)
