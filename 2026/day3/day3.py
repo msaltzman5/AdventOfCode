@@ -2,7 +2,7 @@
 # Answer: 355
 # Not: 
 
-# Part 2: 
+# Part 2: 1573
 # Answer:
 
 
@@ -17,6 +17,9 @@ def main(filePath: str) -> None:
   inputData = parseData(filePath)
   # print(inputData)
 
+  # for r in inputData:
+  #   print(r)
+
   grid = inputData
 
   count = 0
@@ -24,14 +27,20 @@ def main(filePath: str) -> None:
   grid_len = len(grid[0])
 
   # Part 1
-  for s in range(1,grid_len):
-    # print(s)
-    for i in range(grid_len - s):
-      for j  in range(grid_len - s):
-        if grid[i][j] == '#' and grid[i+s][j] == '#' and grid[i][j+s] == '#' and grid[i+s][j+s] == '#':
-          count +=1
+  # for s in range(1,grid_len):
+  #   # print(s)
+  #   for i in range(grid_len - s):
+  #     for j  in range(grid_len - s):
+  #       if grid[i][j] == '#' and grid[i+s][j] == '#' and grid[i][j+s] == '#' and grid[i+s][j+s] == '#':
+  #         count +=1
 
   # Part 2
+  for s in range(1,grid_len):
+    for i in range(grid_len - s):
+      for j  in range(grid_len - s):
+        for r in range(s):
+          if grid[i][j+r] == '#' and grid[i+s-r][j] == '#' and grid[i+r][j+s] == '#' and grid[i+s][j+s-r] == '#':
+            count +=1
 
   print(count)
 
