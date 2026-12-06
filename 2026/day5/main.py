@@ -22,7 +22,7 @@ def main(filePath: str) -> None:
   # print()
 
   commands = inputData[0].replace('[', '').replace(']', '').split(' ')
-  print(commands)
+  # print(commands)
 
   seen = set()
 
@@ -58,15 +58,9 @@ def main(filePath: str) -> None:
   for i in range(len(commands)):
     for j in range(len(commands)):
       for k in range(len(commands)):
-        # print('i: ', i)
-        # print('j: ', j)
-        # print('k: ', k)
         display1 = performAction('0', commands[i])
-        # print('after display1 ' + display1)
         display2 = performAction(display1, commands[j])
-        # print('after display2 ' + display2)
         display3 = performAction(display2, commands[k])
-        # print('after display3 ' + display3)
         num = int(display3)
         if num not in seen:
           seen.add(num)
