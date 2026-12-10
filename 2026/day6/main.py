@@ -7,7 +7,7 @@
 # Not:
 
 filePath = "input.txt"
-filePath = "sample_input.txt"
+filePath = "../sample_input.txt"
 
 # https://bradfieldcs.com/algos/graphs/representing-a-graph/
 # class Vertex(object):
@@ -96,6 +96,7 @@ class Graph:
         # Adjacency list mapping each node to a list of its neighbors
         self.adj = {}
         self.directed = directed
+        self.size = 0
 
     def add_edge(self, u, v):
         # Ensure both nodes exist in the dictionary
@@ -111,10 +112,10 @@ class Graph:
     def get_corners(self):
         corners = []
         for k,v in self.adj.items():
-            if len(v) == 4:
+            if len(v) == 2:
                 corners.append(k)
         return corners
-
+    
     def __str__(self):
         p = ''
         for k,v in self.adj.items():
@@ -171,29 +172,11 @@ def main(filePath: str) -> None:
 
   for l in inputData:
     key, pairs = l.split("-")
-    # print(key, " ", pairs)
     for p in pairs.split(","):
-    #   print(p)
-    #   key_num = int(key)
-    #   p_num = int(p)
-    #   g.add_edge(key_num, p_num)
       g.add_edge(key, p)
-      g.add_edge(p, key)
 
   print(g)
-
-#   for v in g:
-#     for w in v.get_connections():
-#       print('{} -> {}'.format(v.key, w.key))
-  
-#   print(g.get_vertices())
-
   print()
-#   print(g.bfs_distances('4'))
-#   print(g.bfs_distances('2'))
-#   print(g.bfs_distances('3'))
-#   print(g.bfs_distances('7'))
-
   print(g.get_corners())
   print()
 
