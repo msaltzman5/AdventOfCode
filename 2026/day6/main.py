@@ -28,6 +28,7 @@ filePath = "../sample_input.txt"
 #     for row in self.m_adj_matrix:
 #       print(row)
 
+# https://bradfieldcs.com/algos/graphs/representing-a-graph/
 class Vertex(object):
     def __init__(self, key):
         self.key = key
