@@ -141,7 +141,7 @@ class Graph:
                     distances[neighbor] = distances[current] + 1
                     queue.append(neighbor)
 
-        return distances
+        return list(distances.items())
 
 def parseData(filePath: str) -> list[str]:
   with open(filePath, encoding='utf-8') as file:
@@ -177,12 +177,20 @@ def main(filePath: str) -> None:
 
   print(g)
   print()
-  print(g.get_corners())
+  corners = g.get_corners()
+  print(corners)
   print()
 
-  for c in g.get_corners():
-    print(g.bfs_distances(c))
+  corners_bfs = []
 
+  for c in corners:
+    distances = g.bfs_distances(c)
+    print(distances)
+    corners_bfs.append(distances)
+
+  size = corners_bfs[0][len(corners_bfs[0])-1][1]
+  center_depth = size / 2
+  print(size)
 
 if __name__ == "__main__":
   main(filePath)
